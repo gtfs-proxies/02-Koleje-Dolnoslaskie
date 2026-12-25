@@ -1,0 +1,18 @@
+# Rules for building the Koleje Dolnośląskie feed with gtfs-feed-builder. Its README explains
+# every option: https://github.com/gtfs-proxies/gtfs-feed-builder
+
+[feed_info]
+publisher_name = "GTFS Proxies (Koleje Dolnośląskie)"
+publisher_url = "https://github.com/gtfs-proxies"
+lang = "pl"
+contact_url = "https://github.com/gtfs-proxies/02-Koleje-Dolnoslaskie"
+
+[[attribution]]
+organization_name = "Koleje Dolnośląskie S.A."
+url = "https://kolejedolnoslaskie.pl"
+producer = true
+operator = true
+
+[[attribution]]
+organization_name = "GTFS Proxies"
+url = "https://github.com/gtfs-proxies"
