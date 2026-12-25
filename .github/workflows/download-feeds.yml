@@ -48,7 +48,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: /tmp/${{ env.FEED_NAME }}/original/
-          key: feed-${{ steps.unzip.outputs.GTFS_FILE }}
+          key: feed-${{ steps.unzip.outputs.GTFS_FILE }}-${{ github.run_number }}
 
       - name: Get current date
         id: date

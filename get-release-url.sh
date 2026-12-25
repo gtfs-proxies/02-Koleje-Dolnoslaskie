@@ -4,7 +4,7 @@
 # get URL to download latest GTFS feed
 #
 
-RELEASE_URL=https://gtfs.i.kiedyprzyjedzie.pl/kd/google_transit.zip
+RELEASE_URL=https://kd.kiedyprzyjedzie.pl/gtfs/kd_sample/google_transit.zip
 
 if [ -n "$RELEASE_URL" ]
 then
