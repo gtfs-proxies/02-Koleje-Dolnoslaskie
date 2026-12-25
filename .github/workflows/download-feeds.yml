@@ -69,26 +69,13 @@ jobs:
         id: zip
         run: zip -oj ${{ env.FEED_NAME }} feed/*
 
-      - name: Create Release
+      - name: Create Release with Asset
         if: steps.auto-commit-action.outputs.changes_detected == 'true'
-        id: create_release
-        uses: actions/create-release@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # This token is provided by Actions, you do not need to create your own token
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ steps.date.outputs.DATE }}
-          release_name: Release ${{ steps.date.outputs.DATE }}
+          name: Release ${{ steps.date.outputs.DATE }}
           draft: false
           prerelease: false
-      
-      - name: Upload Release Asset
-        if: steps.auto-commit-action.outputs.changes_detected == 'true'
-        id: upload-release-asset 
-        uses: actions/upload-release-asset@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          upload_url: ${{ steps.create_release.outputs.upload_url }} # This pulls from the CREATE RELEASE step above, referencing it's ID to get its outputs object, which include a `upload_url`. See this blog post for more info: https://jasonet.co/posts/new-features-of-github-actions/#passing-data-to-future-steps 
-          asset_path: ./${{ env.FEED_NAME }}.zip
-          asset_name: ${{ env.FEED_NAME }}.zip
-          asset_content_type: application/zip
+          files: ${{ env.FEED_NAME }}.zip
+          fail_on_unmatched_files: true
