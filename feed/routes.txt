@@ -49,7 +49,6 @@ route_id,agency_id,route_short_name,route_long_name,route_type,route_color,route
 385261,279,,D64/D91,2,F6C32F,000000
 385263,279,,D60/D30,2,F6C32F,000000
 385269,279,,KD Premium Nadmorski,2,F6C32F,000000
-385270,279,,# Cottbus Hbf - Lübben(Spreewald) #,2,F6C32F,000000
 385279,279,,D71/D80,2,F6C32F,000000
 385280,279,,D91/D40,2,F6C32F,000000
 385281,279,,D40/D91,2,F6C32F,000000
